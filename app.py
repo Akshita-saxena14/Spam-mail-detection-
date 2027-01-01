@@ -1,14 +1,17 @@
 import streamlit as st
 import pickle
+from pathlib import Path
 
 # -----------------------------
 # Load trained model and vectorizer
 # -----------------------------
 
-with open("spam_mail_model.pkl", "rb") as file:
+APP_DIR = Path(__file__).resolve().parent
+
+with (APP_DIR / "spam_mail_model.pkl").open("rb") as file:
     model = pickle.load(file)
 
-with open("tfidf_vectorizer.pkl", "rb") as file:
+with (APP_DIR / "vectorizer.pkl").open("rb") as file:
     vectorizer = pickle.load(file)
 
 
